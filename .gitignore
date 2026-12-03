@@ -171,4 +171,13 @@ cython_debug/
 .DS_Store
 
 # Another cache
-cache/
+cache/.venv/
+.env.*
+!.env.example
+.ipynb_checkpoints/
+*.cache
+.cache/
+*.joblib
+mlruns/
+mlartifacts/
+results/
