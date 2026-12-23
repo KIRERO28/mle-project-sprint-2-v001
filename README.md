@@ -47,17 +47,13 @@ jupyter nbconvert --to notebook --execute \
 python model_improvement/log_notebook.py results/notebook2.executed.ipynb
 ```
 
-Для просмотра MLflow с ПК откройте SSH-туннель к порту, заданному в `MLFLOW_PORT`. На учебной ВМ используется порт `5001`. При том же локальном порте интерфейс будет доступен на `http://127.0.0.1:5001`.
-
 ## Этапы проекта
 
-1. **MLflow и baseline.** Скрипт запуска поднимает Tracking Server с Model Registry. Скрипт регистрации проверяет, что MAE исходной модели совпадает с DVC-отчётом, и сохраняет модель с сигнатурой. [Скрипт запуска](mlflow_server/start_mlflow.sh) · [Скрипт регистрации](mlflow_server/register_baseline.py) · [Отчёт и запуск `01-baseline`](mlflow_server/BASELINE.md)
+1. **MLflow и baseline.** Скрипт запуска поднимает Tracking Server с Model Registry. Скрипт регистрации проверяет, что MAE исходной модели совпадает с DVC-отчётом, и сохраняет модель с сигнатурой. [Скрипт запуска](mlflow_server/start_mlflow.sh) · [Скрипт регистрации](mlflow_server/register_baseline.py) · [Отчёт по baseline](mlflow_server/BASELINE.md)
 2. **EDA.** Исследованы 112 592 обучающих квартиры. Медиана цены — 11,90 млн ₽, 99-й перцентиль — 154,79 млн ₽. Корреляция Спирмена между ценой и площадью — 0,77. Карта медианной цены за м² показывает неоднородность цен по территории. Выводы, графики и блокнот доступны из запуска `02-eda`.
 3. **Генерация признаков.** Пайплайн строит доли площадей, относительный этаж и расстояние до центра, добавляет полиномиальные взаимодействия и квантили географии и года постройки. Вариант с `autofeat` сравнивается на том же групповом фолде. Запуск `03-feature-generation`.
 4. **Отбор признаков.** Прямой и обратный отбор через `mlxtend` сравниваются по MAE на групповых фолдах. Важность отобранных колонок оценивается перестановкой на валидации. Запуск `04-feature-selection`.
 5. **Подбор гиперпараметров.** Optuna TPE и `RandomizedSearchCV` используют одинаковые фолды и бюджет. Переборы и метрики сохраняются в `05-optuna-tpe` и `05-random-search`, итоговое сравнение — в `05-final`.
-
-Запуски нового эксперимента доступны через SSH-туннель. [01-baseline](http://127.0.0.1:5001/#/experiments/1/runs/52c2e14c06b3438d9eca18f2db24233a) · [02-eda](http://127.0.0.1:5001/#/experiments/1/runs/487c49232e5d45ee8d05d7cffd4025d9) · [03-feature-generation](http://127.0.0.1:5001/#/experiments/1/runs/e6e28a9cde344e069ce7f703aea5ce8a) · [04-feature-selection](http://127.0.0.1:5001/#/experiments/1/runs/43715db2c4174b8d9aaf55c5af2c6d8b) · [05-optuna-tpe](http://127.0.0.1:5001/#/experiments/1/runs/c0ab780b82184060bf05b5cdd8521f32) · [05-random-search](http://127.0.0.1:5001/#/experiments/1/runs/8484e682ca884d90b749d342dfb776bb) · [05-final](http://127.0.0.1:5001/#/experiments/1/runs/9ec4620e5aa54da99e577a05086a2be7)
 
 Результаты и графики доступны в [блокноте](model_improvement/notebook2.ipynb). Качество всех версий проверяется на 28 603 квартирах из домов, которых модель не видела при обучении.
 
